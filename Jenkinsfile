@@ -5,9 +5,9 @@ pipeline {
         stage('Build & Test') {
             steps {
                 bat '''
-                    python -m venv venv
+                    py -m venv venv
                     call venv\\Scripts\\activate
-                    pip install --upgrade pip
+                    python -m pip install --upgrade pip
                     pip install -r requirements.txt
                     python -m compileall .
                 '''
